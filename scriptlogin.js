@@ -4,7 +4,7 @@ function login() {
     var senha = document.getElementById('senha').value
     senha = senha.toLowerCase();
     if (usuario == "admin" && senha == "1234") {
-        window.location = "index.html"
+        window.location = "paginaprincipal.html"
         
     }
     else{
@@ -14,5 +14,5 @@ function login() {
 
 function cadastro() {
     alert("Cadastrado com sucesso!")
-    window.location.href = "index.html"
+    window.location.href = "paginaprincipal.html"
 }

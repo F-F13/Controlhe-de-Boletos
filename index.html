@@ -4,221 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="site.jpeg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot; rel=" stylesheet"
+        integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link rel="stylesheet" href="stylelogin.css">
     <title>Comercial Fontinele</title>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#"><img src="cab.png" alt="" id="logo"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="ul">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Boletos
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Pagos</a></li>
-                            <li><a class="dropdown-item" href="#">Em aberto</a></li>
-                        </ul>
-                    </li>
-                </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="O que deseja?" aria-label="Search" />
-                    <button class="btn btn-outline-light" type="submit">Buscar</button>
+    <header>
+
+    </header>
+
+    <main>
+        <section id="section-login">
+            <img src="site.jpeg" alt="" class="logo">
+            <h1>Login</h1>
+            <div class="d-flex justify-content-center">
+                <form method="post" action="" id="login">
+                    <p>
+                        <label for="usuario">Nome: </label>
+                        <input id="usuario" name="usuario" required="required" type="text"
+                            placeholder="Insira o seu usuário" class="form-control" />
+                    </p>
+                    <p>
+                        <label for="senha">Senha: </label>
+                        <input id="senha" name="senha" required="required" type="password"
+                            placeholder="Insira a sua senha" class="form-control" />
+                    </p>
+                    <p>
+                        <input type="button" value="login" class="btn btn-danger" id="bt-login" onclick="login()" />
+                    </p>
                 </form>
             </div>
-        </div>
-    </nav>
-    <div class="conteudo-principal">
-        <div class="grafico-limite">
-
-            <div class="progress" role="progressbar" aria-label="Pagos" aria-valuenow="0" aria-valuemin="0"
-                aria-valuemax="100" id="progressPagosContainer">
-                <div class="progress-bar bg-success" style="width: 0%; background-color: #008080 !important;"
-                    id="progressBarPagos">
-                    Pagos: 0%
-                </div>
+        </section>
+        <section id="section-cadastro">
+            <div id="botao-cadastrar">
+                <button type="button" class="btn btn-info">Não é cadastrado ainda? Cadastre-se</button>
             </div>
+            <div id="form-cadastrar">
+                <img src="site.jpeg" alt="" class="logo">
+                <h1>Criar minha conta</h1>
+                <p>Informe os seus dados abaixo para criar sua conta.</p>
 
-            <div class="progress" role="progressbar" aria-label="Pendentes" aria-valuenow="0" aria-valuemin="0"
-                aria-valuemax="100" id="progressPendentesContainer">
-                <div class="progress-bar bg-info" style="width: 0%; background-color: #00aaff !important;"
-                    id="progressBarPendentes">
-                    Pendentes: 0%
+                <div class="d-flex justify-content-center">
+                    <form method="post" action="" id="login">
+                        <p>
+                            <label for="usuario">Usuário: </label>
+                            <input id="usuario" name="usuario" required="required" type="text"
+                                placeholder="ex. nome de usuário" class="form-control" />
+                        </p>
+                        <p>
+                            <label for="email">E-mail: </label>
+                            <input id="email" name="email" required="required" type="email"
+                                placeholder="seu@email.com.br" class="form-control" />
+                        </p>
+                        <p>
+                            <label for="senha">Senha: </label>
+                            <input id="senha" name="senha" required="required" type="password"
+                                placeholder="mínimo de 6 caracteres" class="form-control" />
+                        </p>
+                        <p>
+                            <input type="button" value="Cadastrar" class="btn btn-danger" id="bt-cadastrar"
+                                onclick="cadastro()" />
+                        </p>
+                    </form>
                 </div>
+
             </div>
+        </section>
 
-            <div class="progress" role="progressbar" aria-label="Vencidos" aria-valuenow="0" aria-valuemin="0"
-                aria-valuemax="100" id="progressVencidosContainer">
-                <div class="progress-bar bg-danger" style="width: 0%; background-color: #e34c56 !important;"
-                    id="progressBarVencidos">
-                    Vencidos: 0%
-                </div>
-            </div>
-
-        </div>
-    </div>
-    <button class="btn-add" id="abrirModalAdicionar">Adicionar Boleto</button>
-    <div class="modal" id="modalAdicionarBoleto">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Adicionar Novo Boleto 📄</h5>
-                    <span class="close" id="fecharModalAdicionar">&times;</span>
-                </div>
-
-                <div class="modal-body">
-                    <p>Preencha os dados do boleto:</p>
-
-                    <div id="inputsArea">
-                        <label for="nomeEmpresa">Nome da Empresa:</label>
-                        <input type="text" id="nomeEmpresa" placeholder="Ex: Elizeu Martins" required>
-
-                        <label for="enderecoEmpresa">Endereço (Opcional):</label>
-                        <input type="text" id="enderecoEmpresa" placeholder="Ex: Rua das Flores, 123">
-
-                        <label for="cnpjEmpresa">CNPJ (Opcional):</label>
-                        <input type="text" id="cnpjEmpresa" placeholder="Ex: 00.000.000/0001-00">
-
-                        <hr> <label for="valorBoleto">Valor (R$):</label>
-                        <input type="number" step="0.01" id="valorBoleto" placeholder="Ex: 125.40" required>
-
-                        <label for="vencimentoBoleto">Data de Vencimento:</label>
-                        <input type="date" id="vencimentoBoleto" required>
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn-adicionar" id="adicionarNovoBoleto">Adicionar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <section class="boletos-grid">
-        <ul class="coluna">
-            <li><strong>Empresa</strong></li>
-            <li>Elizeu Martins</li>
-            <li>Elizeu Martins</li>
-            <li>Elizeu Martins</li>
-            <li>Elizeu Martins</li>
-            <li>Elizeu Martins</li>
-            <li>Ambev</li>
-            <li>Ambev</li>
-            <li>Ambev</li>
-            <li>Ambev</li>
-            <li>Ambev</li>
-            <li>Supermercado Toureiro</li>
-            <li>Supermercado Toureiro</li>
-            <li>Supermercado Toureiro</li>
-            <li>Supermercado Toureiro</li>
-            <li>Supermercado Toureiro</li>
-        </ul>
-
-        <ul class="coluna">
-            <li><strong>Valor</strong></li>
-            <li>R$ 1.125,40</li>
-            <li>R$ 2.050,00</li>
-            <li>R$ 795,60</li>
-            <li>R$ 1.480,00</li>
-            <li>R$ 530,75</li>
-            <li>R$ 2.300,00</li>
-            <li>R$ 680,00</li>
-            <li>R$ 1.950,20</li>
-            <li>R$ 1.215,00</li>
-            <li>R$ 545,90</li>
-            <li>R$ 1.370,00</li>
-            <li>R$ 2.100,50</li>
-            <li>R$ 875,30</li>
-            <li>R$ 520,00</li>
-            <li>R$ 1.999,99</li>
-        </ul>
-
-        <ul class="coluna">
-            <li><strong>Vencimento</strong></li>
-            <li>28/10/2025</li>
-            <li>11/11/2025</li>
-            <li>24/11/2025</li>
-            <li>08/12/2025</li>
-            <li>22/12/2025</li>
-            <li>30/10/2025</li>
-            <li>13/11/2025</li>
-            <li>26/11/2025</li>
-            <li>24/12/2025</li>
-            <li>05/11/2025</li>
-            <li>19/11/2025</li>
-            <li>21/11/2025</li>
-            <li>03/12/2025</li>
-            <li>17/12/2025</li>
-            <li>31/12/2025</li>
-        </ul>
-        <ul class="coluna">
-            <li><strong>Pagamento</strong></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-            <li><button class="btn1">Pagar</button></li>
-        </ul>
-    </section>
-    <!-- Modal -->
-    <div class="modal" id="modalpagamento">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Confirmação Pagamento</h5>
-                    <span class="close" id="fecharModal">&times;</span>
-                </div>
-
-                <div class="modal-body">
-                    <p>Escolha a forma de pagamento:</p>
-                    <div class="formas-pagamento">
-                        <button class="forma" data-tipo="Dinheiro">💵 Dinheiro</button>
-                        <button class="forma" data-tipo="Cartão">💳 Cartão</button>
-                        <button class="forma" data-tipo="Pix">⚡ Pix</button>
-                    </div>
-
-                    <p>Deseja realmente efetuar o pagamento deste boleto?</p>
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn-pagar" id="confirmarPagamento">Confirmar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-
+    </main>
+    <script src="scriptlogin.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
         crossorigin="anonymous"></script>
-    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.1.js"
+        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="jquery-script.js"></script>
 </body>
 
 </html>
